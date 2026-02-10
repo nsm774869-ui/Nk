@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propose Day ❤️</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family: system-ui, Arial, sans-serif;
+}
+body{
+  margin:0;
+  height:100vh;
+  background: radial-gradient(circle at top,#ffb3c1,#ff5d8f);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  text-align:center;
+  overflow:hidden;
+}
+h1{margin:10px;font-size:2rem;}
+#sub{opacity:.9;margin-bottom:10px;}
+
+#message{
+  min-height:30px;
+  font-weight:bold;
+  margin:10px;
+}
+
+#gif img{
+  width:200px;
+  border-radius:15px;
+  animation:pop .4s ease;
+}
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:50px;
+  font-size:1.1rem;
+  font-weight:700;
+  cursor:pointer;
+}
+
+#yes{
+  background:linear-gradient(135deg,#ff2f6d,#ff7aa2);
+  color:white;
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,47,109,.6)}
+  70%{box-shadow:0 0 0 18px rgba(255,47,109,0)}
+  100%{box-shadow:0 0 0 0 rgba(255,47,109,0)}
+}
+
+#no{
+  background:#333;
+  color:white;
+  position:fixed;
+  left:20px;
+  bottom:20px;
+}
+
+.heart{
+  position:fixed;
+  animation:fly 3s linear forwards;
+}
+@keyframes fly{
+  from{transform:translateY(0);opacity:1}
+  to{transform:translateY(-250px);opacity:0}
+}
+
+#story{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+#card{
+  background:white;
+  color:black;
+  padding:20px;
+  border-radius:15px;
+  max-width:90%;
+  max-height:85%;
+  overflow:auto;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Noor, will you marry me? 💍</h1>
+<div id="sub">Aaj ka din sirf tumhare naam ❤️</div>
+
+<div id="message"></div>
+<div id="gif"></div>
+
+<button id="yes">YES</button>
+<button id="no">NO</button>
+
+<!-- Hidden YouTube music -->
+<iframe id="music" width="1" height="1"
+src="https://www.youtube.com/embed/qoqlJGOQtuQ?start=415&end=450&autoplay=0&loop=1&controls=0&playlist=qoqlJGOQtuQ"
+allow="autoplay"></iframe>
+
+<div id="story">
+  <div id="card">
+    <h2>Noor meri ho gayi ❤️</h2>
+    <p>
+      Noor, tum meri zindagi ka sabse khoobsurat faisla ho.  
+      Tumhare saath har pal ghar jaisa lagta hai.  
+      Main wada karta hoon tumhari izzat, khushi aur muskaan  
+      hamesha meri pehli zimmedari rahegi.  
+      <br><br>
+      Agar pyaar ek safar hai, toh main zindagi bhar  
+      tumhara haath thaam kar chalna chahta hoon 💕
+    </p>
+  </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const msg = document.getElementById("message");
+const gif = document.getElementById("gif");
+const music = document.getElementById("music");
+const story = document.getElementById("story");
+
+const texts = [
+  "Please soch lo 🥺",
+  "Dil toot jayega 💔",
+  "Sach me NO? 😭",
+  "Ek chance aur ❤️",
+  "Mana mat karo 🥹"
+  "Main tumhare bina nhi rah sakta🥺"
+  "Tusi aasa na karo plzz😭🍼"
+];
+
+const gifs = [
+  "https://media.giphy.com/media/ROF8OQvDmxytW/giphy.gif",
+  "https://media.giphy.com/media/OPU6wzx8JrHna/giphy.gif",
+  "https://media.giphy.com/media/9Y5BbDSkSTiY8/giphy.gif"
+];
+
+let i=0;
+let played=false;
+
+noBtn.onclick = ()=>{
+  msg.textContent = texts[i%texts.length];
+  gif.innerHTML = `<img src="${gifs[i%gifs.length]}">`;
+  noBtn.style.left = Math.random()*(innerWidth-120)+"px";
+  noBtn.style.top = Math.random()*(innerHeight-60)+"px";
+  i++;
+};
+
+yesBtn.onclick = ()=>{
+  if(!played){
+    music.src = music.src.replace("autoplay=0","autoplay=1");
+    played=true;
+  }
+  msg.innerHTML="<b>Ab tum hi meri duniya ho ❤️</b>";
+  gif.innerHTML=`<img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">`;
+
+  for(let j=0;j<35;j++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.textContent="❤️";
+    h.style.left=Math.random()*innerWidth+"px";
+    h.style.top=innerHeight+"px";
+    document.body.appendChild(h);
+  }
+
+  setTimeout(()=>story.style.display="flex",800);
+};
+</script>
+
+</body>
+  </html>
